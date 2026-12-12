@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Workspace</title>
-    <link rel="stylesheet" href="href="css/style.css"">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -16,14 +15,47 @@
             <a href="#progress">In Progress</a>
             <a href="#notes">My Notes</a>
             <a href="#goals">Daily Goals</a>
-            <button onclick="showLogin()">Login</button>
+            <span id="userName" class="user-name"></span>
+            <button id="authBtn" onclick="handleAuth()">Login</button>
         </nav>
     </header>
 
+    <!-- ================= LOGIN / SIGNUP PAGE ================= -->
+    <main id="authPage" class="hidden">
+        <div class="auth-wrap">
+            <div class="auth-box">
+                <h2>Welcome</h2>
+
+                <div class="auth-tabs">
+                    <button id="loginTab" class="active" onclick="switchTab('login')">Login</button>
+                    <button id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+                </div>
+
+                <p id="message" class="auth-message"></p>
+
+                <form id="loginForm">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+
+                <form id="signupForm" class="hidden">
+                    <input type="text" id="signupName" placeholder="Full name" required>
+                    <input type="email" id="signupEmail" placeholder="Email" required>
+                    <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" required minlength="6">
+                    <button type="submit">Create Account</button>
+                </form>
+
+                <a class="back-link" href="#home" onclick="showWorkspace(); return false;">&larr; Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= WORKSPACE (HOME) ================= -->
     <main id="home">
 
         <section class="welcome">
-            <h1>Welcome to My Workspace</h1>
+            <h1 id="welcomeTitle">Welcome to My Workspace</h1>
             <p>Organize your work, manage your tasks and achieve your goals.</p>
 
             <h2>Your Work at a Glance</h2>
@@ -63,9 +95,9 @@
 
         <section class="panel" id="goals">
             <h2>Daily Goals</h2>
-            <label><input type="checkbox"> Complete my studies</label>
-            <label><input type="checkbox"> Practice coding</label>
-            <label><input type="checkbox"> Work on my projects</label>
+            <label><input type="checkbox" class="goal"> Complete my studies</label>
+            <label><input type="checkbox" class="goal"> Practice coding</label>
+            <label><input type="checkbox" class="goal"> Work on my projects</label>
         </section>
 
     </main>
