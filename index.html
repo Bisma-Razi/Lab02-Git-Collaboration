@@ -1,15 +1,75 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lab 2</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Workspace</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Welcome to Lab 2</h1>
-    <p>This is our Scrum project</p>
-  </main>
+
+    <header>
+        <h2>My Workspace</h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#progress">In Progress</a>
+            <a href="#notes">My Notes</a>
+            <a href="#goals">Daily Goals</a>
+            <button onclick="showLogin()">Login</button>
+        </nav>
+    </header>
+
+    <main id="home">
+
+        <section class="welcome">
+            <h1>Welcome to My Workspace</h1>
+            <p>Organize your work, manage your tasks and achieve your goals.</p>
+
+            <h2>Your Work at a Glance</h2>
+            <p id="date"></p>
+            <p id="clock"></p>
+        </section>
+
+        <section class="cards">
+            <div class="card">
+                <h3>Learning</h3>
+                <p>Keep learning and improving your skills.</p>
+            </div>
+
+            <div class="card">
+                <h3>Projects</h3>
+                <p>Manage your personal projects.</p>
+            </div>
+
+            <div class="card">
+                <h3>Productivity</h3>
+                <p>Stay organized and productive.</p>
+            </div>
+        </section>
+
+        <section class="panel" id="progress">
+            <h2>In Progress</h2>
+            <input type="text" id="taskInput" placeholder="Enter your task">
+            <button onclick="addTask()">Add Task</button>
+            <ul id="taskList"></ul>
+        </section>
+
+        <section class="panel" id="notes">
+            <h2>My Notes</h2>
+            <textarea id="notesInput" placeholder="Write your notes here"></textarea>
+            <button onclick="saveNotes()">Save Notes</button>
+        </section>
+
+        <section class="panel" id="goals">
+            <h2>Daily Goals</h2>
+            <label><input type="checkbox"> Complete my studies</label>
+            <label><input type="checkbox"> Practice coding</label>
+            <label><input type="checkbox"> Work on my projects</label>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
